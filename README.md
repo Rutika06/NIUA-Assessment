@@ -1,70 +1,251 @@
-# Getting Started with Create React App
+# UPYOG Multi-Tenant Platform  
+## Property Tax Analytics Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+UPYOG Multi-Tenant Platform is a full-stack analytics dashboard designed to monitor and analyze property tax data across multiple cities. The application provides real-time insights into tax collections, approval status, pending applications, and city-wise comparisons through interactive charts and KPI cards.
 
-## Available Scripts
+The project was built to simulate a smart governance analytics platform where administrators can easily track property-related metrics from a centralized dashboard.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+# Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Dashboard Analytics
+- Total registered properties
+- Approved properties
+- Rejected properties
+- Pending properties
+- Total tax collection
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Interactive Charts
+- City-wise collection comparison
+- Approved vs Rejected vs Pending analysis
 
-### `npm test`
+### Multi-City Filtering
+Users can filter analytics for specific cities dynamically.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### AI Summary Assistant
+Generates quick summaries and insights from property data.
 
-### `npm run build`
+### PostgreSQL Integration
+All property records are stored and fetched from PostgreSQL instead of static JSON files.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Frontend
+- React.js
+- Recharts
+- CSS
 
-### `npm run eject`
+## Backend
+- Node.js
+- Express.js
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Database
+- PostgreSQL
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+dashboard/
+│
+├── backend/
+│   ├── db.js
+│   ├── seed.js
+│   ├── server.js
+│   ├── .env
+│   ├── properties (1).json
+│   └── package.json
+│
+├── src/
+│   ├── components/
+│   ├── App.js
+│   └── App.css
+│
+└── package.json
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# PostgreSQL Setup
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Step 1 — Install PostgreSQL
 
-### Code Splitting
+Download and install PostgreSQL:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+https://www.postgresql.org/download/
 
-### Analyzing the Bundle Size
+During installation, also install pgAdmin.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Step 2 — Create Database
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Open pgAdmin and create a database named:
 
-### Advanced Configuration
+NIUA
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## Step 3 — Configure Environment Variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Inside the backend folder, create a `.env` file:
 
-### `npm run build` fails to minify
+backend/.env
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Add the following:
+
+DB_USER=postgres  
+DB_HOST=localhost  
+DB_NAME=NIUA  
+DB_PASSWORD=your_postgres_password  
+DB_PORT=5432
+
+Replace `your_postgres_password` with your actual PostgreSQL password.
+
+---
+
+# Backend Setup
+
+## Step 1 — Navigate to Backend
+
+cd backend
+
+---
+
+## Step 2 — Install Dependencies
+
+npm install
+
+---
+
+## Step 3 — Seed Database
+
+This step imports the property JSON data into PostgreSQL.
+
+node seed.js
+
+If successful, you will see:
+
+Database seeded successfully
+
+---
+
+## Step 4 — Start Backend Server
+
+node server.js
+
+Expected output:
+
+Backend running on http://localhost:5000
+
+---
+
+# Frontend Setup
+
+## Step 1 — Move to Frontend
+
+cd ..
+
+---
+
+## Step 2 — Install Dependencies
+
+npm install
+
+---
+
+## Step 3 — Start React Application
+
+npm start
+
+The application will run at:
+
+http://localhost:3000
+
+---
+
+# API Endpoints
+
+## KPI API
+
+GET /api/kpi
+
+Returns:
+- Total properties
+- Approved properties
+- Rejected properties
+- Pending properties
+- Total collection amount
+
+---
+
+## Chart API
+
+GET /api/chart
+
+Returns city-wise analytics for charts.
+
+---
+
+## Summary API
+
+GET /api/summary
+
+Returns summarized insights for the AI assistant.
+
+---
+
+## Properties API
+
+GET /api/properties
+
+Returns all property records from PostgreSQL.
+
+---
+
+# Database Schema
+
+Table Name: properties
+
+Main columns:
+- property_id
+- tenant
+- owner_name
+- property_type
+- ward
+- area_sqft
+- status
+- annual_tax_inr
+- collection_inr
+- registration_date
+- floor_count
+- address
+
+---
+
+# Application Workflow
+
+React Frontend  
+↓  
+Express Backend APIs  
+↓  
+PostgreSQL Database
+
+---
+
+# Future Enhancements
+
+- Authentication and authorization
+- Real-time analytics updates
+- Report export functionality
+- Advanced AI insights
+- Cloud deployment support
+
+---
+
+
+
+LinkedIn:
+https://www.linkedin.com/in/rutika-ambadkar-369a21257
